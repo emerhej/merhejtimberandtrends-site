@@ -87,7 +87,6 @@ body:
           required: false
         - label: Arabic pages
           required: false
-      default: 0
 
   - type: textarea
     id: additional-notes
