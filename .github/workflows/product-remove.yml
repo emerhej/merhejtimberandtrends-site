@@ -1,0 +1,210 @@
+name: Remove Product (Automated)
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  remove-product:
+    # Only run if the issue has the 'product-remove' label
+    if: contains(github.event.issue.labels.*.name, 'product-remove')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Parse issue and find product
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          # Parse the issue
+          node .github/workflows/scripts/parse-issue.mjs remove-product
+
+          # Find the product by identifier (SKU, name, or slug)
+          IDENTIFIER=$(node -p "JSON.parse(require('fs').readFileSync('parsed-issue.json', 'utf8')).productIdentifier")
+          REMOVAL_TYPE=$(node -p "JSON.parse(require('fs').readFileSync('parsed-issue.json', 'utf8')).removalType")
+
+          echo "identifier=$IDENTIFIER" >> $GITHUB_OUTPUT
+          echo "removal_type=$REMOVAL_TYPE" >> $GITHUB_OUTPUT
+
+          # Find the product spec file
+          FOUND=""
+          for file in spec/products/*.json; do
+            SKU=$(node -p "JSON.parse(require('fs').readFileSync('$file', 'utf8')).sku || ''")
+            NAME=$(node -p "JSON.parse(require('fs').readFileSync('$file', 'utf8')).name?.en || ''")
+            SLUG=$(node -p "JSON.parse(require('fs').readFileSync('$file', 'utf8')).slug || ''")
+
+            if [ "$SKU" = "$IDENTIFIER" ] || [ "$NAME" = "$IDENTIFIER" ] || [ "$SLUG" = "$IDENTIFIER" ]; then
+              FOUND="$file"
+              echo "product_file=$file" >> $GITHUB_OUTPUT
+              echo "product_sku=$SKU" >> $GITHUB_OUTPUT
+              echo "product_name=$NAME" >> $GITHUB_OUTPUT
+              echo "product_slug=$SLUG" >> $GITHUB_OUTPUT
+              break
+            fi
+          done
+
+          if [ -z "$FOUND" ]; then
+            echo "❌ Product not found: $IDENTIFIER"
+            exit 1
+          fi
+
+          echo "✅ Found product: $NAME ($SKU)"
+
+      - name: Remove product
+        env:
+          SKU: ${{ steps.parse.outputs.product_sku }}
+          SLUG: ${{ steps.parse.outputs.product_slug }}
+          NAME: ${{ steps.parse.outputs.product_name }}
+          REMOVAL_TYPE: ${{ steps.parse.outputs.removal_type }}
+        run: |
+          if [ "$REMOVAL_TYPE" = "Completely remove from website (delete pages)" ]; then
+            echo "🗑️  Completely removing product..."
+
+            # Delete product pages
+            rm -rf "public/products/$SLUG"
+            rm -rf "public/ar/products/$SLUG"
+
+            # Delete spec file
+            rm "spec/products/$SKU.json"
+
+            echo "✅ Deleted pages and spec file"
+
+          elif [ "$REMOVAL_TYPE" = "Hide from website but keep the pages (mark as not shown)" ]; then
+            echo "👁️  Hiding product (keeping pages)..."
+
+            # Update spec file to set showOnWebsite: false
+            node -e "
+              const fs = require('fs');
+              const spec = JSON.parse(fs.readFileSync('spec/products/$SKU.json', 'utf8'));
+              spec.showOnWebsite = false;
+              fs.writeFileSync('spec/products/$SKU.json', JSON.stringify(spec, null, 2));
+            "
+
+            echo "✅ Updated spec to hide product"
+
+          elif [ "$REMOVAL_TYPE" = "Mark as out of stock" ]; then
+            echo "📦 Marking as out of stock..."
+
+            # Update spec file to set status: out-of-stock
+            node -e "
+              const fs = require('fs');
+              const spec = JSON.parse(fs.readFileSync('spec/products/$SKU.json', 'utf8'));
+              spec.status = 'out-of-stock';
+              fs.writeFileSync('spec/products/$SKU.json', JSON.stringify(spec, null, 2));
+            "
+
+            # Regenerate product pages with new status
+            node .github/workflows/scripts/generate-product-pages.mjs "$SKU"
+
+            echo "✅ Marked as out of stock and regenerated pages"
+          fi
+
+      - name: Update catalogue, footer, and sitemap
+        env:
+          SKU: ${{ steps.parse.outputs.product_sku }}
+        run: |
+          # This updates all pages based on current spec files
+          # Products with showOnWebsite: false won't appear
+          node .github/workflows/scripts/update-site.mjs remove "$SKU"
+
+      - name: Run validation checks
+        run: |
+          node scripts/check-site.mjs
+
+      - name: Commit and push changes
+        env:
+          PRODUCT_NAME: ${{ steps.parse.outputs.product_name }}
+          REMOVAL_TYPE: ${{ steps.parse.outputs.removal_type }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "Claude Automation"
+          git config user.email "automation@anthropic.com"
+          git add .
+          git commit -m "Remove product: $PRODUCT_NAME
+
+          Removal type: $REMOVAL_TYPE
+          From GitHub Issue #$ISSUE_NUMBER
+
+          🤖 Generated with Claude Code Automation
+
+          Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push
+
+      - name: Comment on issue with result
+        if: success()
+        env:
+          PRODUCT_NAME: ${{ steps.parse.outputs.product_name }}
+          REMOVAL_TYPE: ${{ steps.parse.outputs.removal_type }}
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { execSync } = require('child_process');
+            const commitHash = execSync('git rev-parse HEAD').toString().trim();
+            const shortHash = commitHash.substring(0, 7);
+
+            const name = process.env.PRODUCT_NAME;
+            const type = process.env.REMOVAL_TYPE;
+
+            const comment = `✅ Product removed successfully!
+
+            **${name}** has been ${type.toLowerCase()}.
+
+            **Commit:** [\`${shortHash}\`](https://github.com/${{ github.repository }}/commit/${commitHash})
+
+            The changes are now live at https://merhejtimberandtrends.com
+
+            ---
+            🤖 This update was performed automatically by the template-based automation system.`;
+
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+            // Close the issue
+            await github.rest.issues.update({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'closed'
+            });
+
+      - name: Comment on issue with failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = `❌ Failed to remove product
+
+            The automation encountered an error while processing this request.
+
+            **Next steps:**
+            1. Check the [workflow run logs](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details
+            2. Fix any validation errors
+            3. Re-open this issue to try again, or make the changes manually
+
+            ---
+            🤖 This is an automated response.`;
+
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

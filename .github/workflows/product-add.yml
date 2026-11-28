@@ -27,56 +27,95 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Extract issue details
-        id: extract
-        run: |
-          # Save issue body to file for processing
-          echo '${{ github.event.issue.body }}' > issue-body.txt
-          echo "issue_number=${{ github.event.issue.number }}" >> $GITHUB_OUTPUT
-          echo "issue_title=${{ github.event.issue.title }}" >> $GITHUB_OUTPUT
-
-      - name: Run Claude automation via API
+      - name: Parse issue and create product spec
+        id: parse
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
         run: |
-          node .github/workflows/scripts/claude-automation.mjs add-product
+          # Parse the GitHub Issue Form data into product JSON
+          node .github/workflows/scripts/parse-issue.mjs product
+
+          # Read the parsed data to extract SKU and slug
+          SKU=$(node -p "JSON.parse(require('fs').readFileSync('parsed-issue.json', 'utf8')).sku")
+          SLUG=$(node -p "JSON.parse(require('fs').readFileSync('parsed-issue.json', 'utf8')).slug")
+          NAME=$(node -p "JSON.parse(require('fs').readFileSync('parsed-issue.json', 'utf8')).name.en")
+
+          echo "sku=$SKU" >> $GITHUB_OUTPUT
+          echo "slug=$SLUG" >> $GITHUB_OUTPUT
+          echo "name=$NAME" >> $GITHUB_OUTPUT
+
+          # Copy to spec directory
+          cp parsed-issue.json "spec/products/$SKU.json"
+          echo "✅ Created spec/products/$SKU.json"
+
+      - name: Generate product pages
+        env:
+          SKU: ${{ steps.parse.outputs.sku }}
+        run: |
+          node .github/workflows/scripts/generate-product-pages.mjs "$SKU"
+
+      - name: Update catalogue, footer, and sitemap
+        env:
+          SKU: ${{ steps.parse.outputs.sku }}
+        run: |
+          node .github/workflows/scripts/update-site.mjs add "$SKU"
+
+      - name: Run validation checks
+        run: |
+          node scripts/check-site.mjs
+
+      - name: Commit and push changes
+        env:
+          PRODUCT_NAME: ${{ steps.parse.outputs.name }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "Claude Automation"
+          git config user.email "automation@anthropic.com"
+          git add .
+          git commit -m "Add product: $PRODUCT_NAME
+
+          Created from GitHub Issue #$ISSUE_NUMBER
+
+          🤖 Generated with Claude Code Automation
+
+          Co-Authored-By: Claude <noreply@anthropic.com>"
+          git push
 
       - name: Comment on issue with result
         if: success()
+        env:
+          PRODUCT_SLUG: ${{ steps.parse.outputs.slug }}
+          PRODUCT_SKU: ${{ steps.parse.outputs.sku }}
+          PRODUCT_NAME: ${{ steps.parse.outputs.name }}
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-
-            // Read the git log to get the commit hash
             const { execSync } = require('child_process');
             const commitHash = execSync('git rev-parse HEAD').toString().trim();
             const shortHash = commitHash.substring(0, 7);
 
-            // Get the product slug from the latest commit
-            const commitMsg = execSync('git log -1 --pretty=%B').toString();
-            const productMatch = commitMsg.match(/spec\/products\/(.+?)\.json/);
-            const slug = productMatch ? productMatch[1].replace(/MTT-[A-Z]+-\d+/, '').replace(/^-/, '') : '';
+            const slug = process.env.PRODUCT_SLUG;
+            const sku = process.env.PRODUCT_SKU;
+            const name = process.env.PRODUCT_NAME;
 
             const comment = `✅ Product added successfully!
 
+            **${name}** is now live on the website.
+
             **Changes made:**
-            - Created product specification: \`spec/products/{SKU}.json\`
+            - Created product specification: \`spec/products/${sku}.json\`
             - Generated English product page: [/products/${slug}/](https://merhejtimberandtrends.com/products/${slug}/)
             - Generated Arabic product page: [/ar/products/${slug}/](https://merhejtimberandtrends.com/ar/products/${slug}/)
             - Updated product catalogue pages
             - Updated footer links on all pages
             - Updated sitemap
 
-            **Commit:** ${shortHash}
+            **Commit:** [\`${shortHash}\`](https://github.com/${{ github.repository }}/commit/${commitHash})
 
-            The changes are now live at https://merhejtimberandtrends.com
+            The changes are now live at https://merhejtimberandtrends.com/products/${slug}/
 
             ---
-            🤖 This update was performed automatically by Claude Code.`;
+            🤖 This update was performed automatically by the template-based automation system.`;
 
             await github.rest.issues.createComment({
               issue_number: context.issue.number,
