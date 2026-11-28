@@ -1,0 +1,114 @@
+name: Test Claude API Connection
+
+# This workflow tests if the ANTHROPIC_API_KEY secret is properly configured
+# Run it manually to verify the API key works before testing the full automation
+
+on:
+  workflow_dispatch:  # Manual trigger only
+
+permissions:
+  contents: read
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Test API key with simple request
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          # Check if API key is set
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "❌ ANTHROPIC_API_KEY secret is not set"
+            echo ""
+            echo "To fix this:"
+            echo "1. Go to https://github.com/${{ github.repository }}/settings/secrets/actions"
+            echo "2. Click 'New repository secret'"
+            echo "3. Name: ANTHROPIC_API_KEY"
+            echo "4. Value: Your Anthropic API key from https://console.anthropic.com/"
+            echo "5. Click 'Add secret'"
+            exit 1
+          fi
+
+          echo "✅ ANTHROPIC_API_KEY secret is set"
+          echo "🔑 Key starts with: ${ANTHROPIC_API_KEY:0:7}..."
+          echo ""
+
+          # Make a simple API call to verify it works
+          echo "📡 Testing API connection..."
+
+          RESPONSE=$(curl -s -w "\n%{http_code}" https://api.anthropic.com/v1/messages \
+            -H "content-type: application/json" \
+            -H "x-api-key: $ANTHROPIC_API_KEY" \
+            -H "anthropic-version: 2023-06-01" \
+            -d '{
+              "model": "claude-sonnet-4-20250514",
+              "max_tokens": 100,
+              "messages": [
+                {
+                  "role": "user",
+                  "content": "Reply with just: API connection successful"
+                }
+              ]
+            }')
+
+          # Extract HTTP status code (last line)
+          HTTP_CODE=$(echo "$RESPONSE" | tail -n1)
+          # Extract response body (everything except last line)
+          BODY=$(echo "$RESPONSE" | sed '$d')
+
+          echo ""
+          echo "HTTP Status: $HTTP_CODE"
+
+          if [ "$HTTP_CODE" -eq 200 ]; then
+            echo "✅ API connection successful!"
+            echo ""
+            echo "Claude's response:"
+            echo "$BODY" | jq -r '.content[0].text' || echo "$BODY"
+            echo ""
+            echo "🎉 Your API key is working correctly!"
+            echo "You can now use the product automation workflows."
+          else
+            echo "❌ API request failed with status $HTTP_CODE"
+            echo ""
+            echo "Response:"
+            echo "$BODY" | jq . || echo "$BODY"
+            echo ""
+            echo "Common issues:"
+            echo "- Invalid API key (check it at https://console.anthropic.com/)"
+            echo "- API key doesn't have permissions"
+            echo "- Network/firewall issue"
+            exit 1
+          fi
+
+      - name: Display next steps
+        if: success()
+        run: |
+          echo ""
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          echo "✨ Next Steps:"
+          echo ""
+          echo "1. Test the product addition workflow:"
+          echo "   - Go to Issues → New Issue"
+          echo "   - Choose 'Add a Product'"
+          echo "   - Fill in the form"
+          echo "   - Submit"
+          echo "   - The automation will run automatically"
+          echo ""
+          echo "2. Monitor the automation:"
+          echo "   - Go to Actions tab"
+          echo "   - Watch the 'Add Product (Automated)' workflow"
+          echo ""
+          echo "3. Check the result:"
+          echo "   - The workflow will comment on the issue when done"
+          echo "   - If successful, the issue will be automatically closed"
+          echo "   - Changes will be live at merhejtimberandtrends.com"
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

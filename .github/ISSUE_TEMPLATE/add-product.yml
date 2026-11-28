@@ -1,0 +1,169 @@
+name: Add a Product
+description: Add a new product to the website
+title: "[Product] Add: "
+labels: ["product-add", "automated"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to add a new product to merhejtimberandtrends.com.
+
+        Fill in the details below and submit. Claude will automatically create the product pages in English and Arabic, update the product catalogue, and publish the changes live.
+
+  - type: input
+    id: sku
+    attributes:
+      label: Product SKU
+      description: Unique product code (format MTT-XXX-NNN, e.g., MTT-HNG-002)
+      placeholder: MTT-HNG-002
+    validations:
+      required: true
+
+  - type: input
+    id: name-en
+    attributes:
+      label: Product Name (English)
+      description: The product name in English (use Title Case)
+      placeholder: Hydraulic Soft-Close Hinge
+    validations:
+      required: true
+
+  - type: input
+    id: name-ar
+    attributes:
+      label: Product Name (Arabic)
+      description: The product name in Arabic
+      placeholder: مفصلة باب هيدروليك ناعمة الإغلاق
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      description: Which category does this product belong to?
+      options:
+        - Hinges
+        - Locks
+        - Handles
+        - Drawer Slides
+        - Cabinet Hardware
+        - Door Hardware
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: colors
+    attributes:
+      label: Available Colors/Finishes
+      description: List the available colors or finishes (comma-separated)
+      placeholder: Black, Silver, Brass
+
+  - type: textarea
+    id: description-en
+    attributes:
+      label: Description (English)
+      description: A short paragraph describing what the product does (2-3 sentences)
+      placeholder: A self-closing door hinge that holds the door open past 85° and closes it gently and fully below that, with closing speed and force you can adjust.
+    validations:
+      required: true
+
+  - type: textarea
+    id: description-ar
+    attributes:
+      label: Description (Arabic)
+      description: The same description in Arabic
+      placeholder: مفصلة باب ذات إغلاق تلقائي تثبت الباب مفتوحاً بعد 85° وتغلقه بلطف بالكامل دون ذلك، مع إمكانية تعديل سرعة وقوة الإغلاق.
+    validations:
+      required: true
+
+  - type: textarea
+    id: features-en
+    attributes:
+      label: Features (English)
+      description: List the key features, one per line
+      placeholder: |
+        Holds the door open automatically beyond 85°
+        Closes automatically from a maximum opening angle of 170°
+        Easy speed and force adjustment
+    validations:
+      required: true
+
+  - type: textarea
+    id: features-ar
+    attributes:
+      label: Features (Arabic)
+      description: The same features in Arabic, one per line
+      placeholder: |
+        تثبت الباب مفتوحاً تلقائياً بعد 85°
+        إغلاق تلقائي من زاوية فتح قصوى 170°
+        سهولة تعديل السرعة والقوة
+    validations:
+      required: true
+
+  - type: textarea
+    id: specifications
+    attributes:
+      label: Specifications
+      description: |
+        List the product specifications in this format:
+        ```
+        Label: Value
+        Size: 140 × 34 × 3.0 mm
+        Capacity: 30 kg / pc
+        Maximum opening: 170°
+        ```
+        Use Western digits and metric units. These will be shown the same in both English and Arabic.
+      placeholder: |
+        Size: 140 × 34 × 3.0 mm
+        Capacity: 30 kg / pc
+        Maximum opening: 170°
+    validations:
+      required: true
+
+  - type: textarea
+    id: spec-labels-ar
+    attributes:
+      label: Specification Labels (Arabic)
+      description: |
+        Provide Arabic translations for the specification labels (same order as above):
+        ```
+        الحجم
+        السعة
+        الفتح الأقصى
+        ```
+      placeholder: |
+        الحجم
+        السعة
+        الفتح الأقصى
+    validations:
+      required: true
+
+  - type: textarea
+    id: photos
+    attributes:
+      label: Product Photos
+      description: |
+        Drag and drop product photos here (or paste image URLs).
+        Photos should be on white/ivory background, good lighting, product filling ~70% of frame.
+        Square (1:1) format preferred.
+      placeholder: Drag images here...
+
+  - type: dropdown
+    id: status
+    attributes:
+      label: Product Status
+      description: What badge should appear on this product?
+      options:
+        - New arrival
+        - In stock
+        - No badge
+      default: 0
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes
+      description: Any other information about this product (optional)
+      placeholder: Special installation requirements, compatibility notes, etc.

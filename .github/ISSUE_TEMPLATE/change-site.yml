@@ -1,0 +1,97 @@
+name: Change the Site
+description: Request a change to any page on the website
+title: "[Site] "
+labels: ["site-change", "automated"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request changes to merhejtimberandtrends.com.
+
+        Examples:
+        - Change wording on the home page
+        - Add a new section
+        - Update the About section
+        - Change the header navigation
+        - Update contact information
+
+        Describe what you want changed and Claude will update both the English and Arabic versions automatically.
+
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page?
+      description: Select the page you want to change
+      options:
+        - Home page (/)
+        - Products catalogue (/products/)
+        - Specific product page
+        - Header (all pages)
+        - Footer (all pages)
+        - About section
+        - Contact section
+        - Other / Multiple pages
+    validations:
+      required: true
+
+  - type: input
+    id: product-slug
+    attributes:
+      label: Product Slug (if changing a product page)
+      description: If you selected "Specific product page" above, enter the product slug
+      placeholder: hydraulic-hinge
+
+  - type: textarea
+    id: change-description
+    attributes:
+      label: What do you want to change?
+      description: |
+        Describe the change in your own words. Be as specific as possible.
+
+        Examples:
+        - "Change the home page headline to 'Quality hardware for Lebanese carpenters'"
+        - "Add our phone number and WhatsApp: +961 XX XXX XXX"
+        - "Remove the 'New arrival' badge from the Hydraulic Hinge"
+        - "Add a new section about delivery to the home page"
+      placeholder: Describe the change here...
+    validations:
+      required: true
+
+  - type: textarea
+    id: new-content
+    attributes:
+      label: New Content (if applicable)
+      description: |
+        If you're adding or replacing text, paste the new content here.
+        Provide both English and Arabic if relevant.
+      placeholder: |
+        English: ...
+        Arabic: ...
+
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot or Sketch (optional)
+      description: |
+        If it helps explain the change, attach a screenshot or sketch here.
+        Drag and drop images, or paste from clipboard.
+      placeholder: Drag images here...
+
+  - type: checkboxes
+    id: languages
+    attributes:
+      label: Which languages?
+      description: Should this change apply to English, Arabic, or both?
+      options:
+        - label: English pages
+          required: false
+        - label: Arabic pages
+          required: false
+      default: 0
+
+  - type: textarea
+    id: additional-notes
+    attributes:
+      label: Additional Context
+      description: Any other information that would help make this change correctly
+      placeholder: Notes, links to examples, specific requirements...

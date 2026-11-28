@@ -1,0 +1,60 @@
+name: Remove a Product
+description: Remove a product from the website
+title: "[Product] Remove: "
+labels: ["product-remove", "automated"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to remove a product from merhejtimberandtrends.com.
+
+        The product pages will be removed in both English and Arabic, and the product will be removed from the catalogue listing.
+
+  - type: input
+    id: product-identifier
+    attributes:
+      label: Product to Remove
+      description: |
+        Enter either:
+        - The product SKU (e.g., MTT-HNG-001)
+        - The product name (e.g., Hydraulic Hinge)
+        - The product slug (e.g., hydraulic-hinge)
+      placeholder: MTT-HNG-001
+    validations:
+      required: true
+
+  - type: dropdown
+    id: removal-type
+    attributes:
+      label: Type of Removal
+      description: How should this product be removed?
+      options:
+        - Completely remove from website (delete pages)
+        - Hide from website but keep the pages (mark as not shown)
+        - Mark as out of stock
+      default: 0
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason for Removal (optional)
+      description: Why is this product being removed? (For internal reference only)
+      placeholder: Discontinued, out of stock permanently, replaced by another product, etc.
+
+  - type: input
+    id: replacement-sku
+    attributes:
+      label: Replacement Product (optional)
+      description: If this product is being replaced by another, enter the new product's SKU
+      placeholder: MTT-HNG-002
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      description: Please confirm you want to remove this product
+      options:
+        - label: I confirm I want to remove this product from the website
+          required: true

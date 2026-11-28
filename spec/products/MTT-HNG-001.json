@@ -1,0 +1,70 @@
+{
+  "sku": "MTT-HNG-001",
+  "slug": "hydraulic-hinge",
+  "category": "Hinges",
+  "showOnWebsite": true,
+  "status": "new-arrival",
+  "name": {
+    "en": "Hydraulic Hinge",
+    "ar": "مفصلة باب هيدروليك"
+  },
+  "description": {
+    "en": "A self-closing door hinge that holds the door open past 85° and closes it gently and fully below that, with closing speed and force you can adjust.",
+    "ar": "مفصلة باب ذات إغلاق تلقائي تثبت الباب مفتوحاً بعد 85° وتغلقه بلطف بالكامل دون ذلك، مع إمكانية تعديل سرعة وقوة الإغلاق."
+  },
+  "colors": ["Black", "Silver"],
+  "features": {
+    "en": [
+      "Holds the door open automatically beyond 85°, with adjustable closing and latching speeds",
+      "Closes automatically from a maximum opening angle of 170°",
+      "Protects the door and the lock from impact damage when closing",
+      "Easy speed and force adjustment",
+      "Slim, elegant design"
+    ],
+    "ar": [
+      "تثبت الباب مفتوحاً تلقائياً بعد 85°، مع إمكانية تعديل سرعة الإغلاق والتثبيت",
+      "إغلاق تلقائي من زاوية فتح قصوى 170°",
+      "تحمي الباب والقفل من أضرار الصدمات عند الإغلاق",
+      "سهولة تعديل السرعة والقوة",
+      "تصميم نحيف وأنيق"
+    ]
+  },
+  "specifications": {
+    "colors": "Black, Silver",
+    "hingeWidth": "30 / 34 mm (5 in)",
+    "size": "140 × 34 × 3.0 mm, Ø 22.8",
+    "capacity": "30 kg / pc",
+    "maximumOpening": "170°",
+    "holdOpen": "beyond 85°"
+  },
+  "specLabels": {
+    "en": {
+      "colors": "Colours",
+      "hingeWidth": "Hinge width",
+      "size": "Size",
+      "capacity": "Capacity",
+      "maximumOpening": "Maximum opening",
+      "holdOpen": "Hold-open"
+    },
+    "ar": {
+      "colors": "الألوان",
+      "hingeWidth": "عرض المفصلة",
+      "size": "الحجم",
+      "capacity": "السعة",
+      "maximumOpening": "الفتح الأقصى",
+      "holdOpen": "التثبيت مفتوحاً"
+    }
+  },
+  "photos": [],
+  "diagram": {
+    "type": "hydraulic-hinge-top-view",
+    "description": {
+      "en": "Top view: the door closes by itself from 85° down to 0°, and stays open between 85° and 170°.",
+      "ar": "منظر علوي: الباب يُغلق تلقائياً من 85° إلى 0°، ويبقى مفتوحاً بين 85° و170°."
+    }
+  },
+  "notes": {
+    "en": "Load is per hinge. Ask us which size and how many hinges suit your door.",
+    "ar": "الحمل لكل مفصلة. اسألونا عن الحجم المناسب وعدد المفصلات لبابكم."
+  }
+}

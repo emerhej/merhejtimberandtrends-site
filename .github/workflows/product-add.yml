@@ -1,0 +1,118 @@
+name: Add Product (Automated)
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+
+jobs:
+  add-product:
+    # Only run if the issue has the 'product-add' label
+    if: contains(github.event.issue.labels.*.name, 'product-add')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Extract issue details
+        id: extract
+        run: |
+          # Save issue body to file for processing
+          echo '${{ github.event.issue.body }}' > issue-body.txt
+          echo "issue_number=${{ github.event.issue.number }}" >> $GITHUB_OUTPUT
+          echo "issue_title=${{ github.event.issue.title }}" >> $GITHUB_OUTPUT
+
+      - name: Run Claude automation via API
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          node .github/workflows/scripts/claude-automation.mjs add-product
+
+      - name: Comment on issue with result
+        if: success()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+
+            // Read the git log to get the commit hash
+            const { execSync } = require('child_process');
+            const commitHash = execSync('git rev-parse HEAD').toString().trim();
+            const shortHash = commitHash.substring(0, 7);
+
+            // Get the product slug from the latest commit
+            const commitMsg = execSync('git log -1 --pretty=%B').toString();
+            const productMatch = commitMsg.match(/spec\/products\/(.+?)\.json/);
+            const slug = productMatch ? productMatch[1].replace(/MTT-[A-Z]+-\d+/, '').replace(/^-/, '') : '';
+
+            const comment = `✅ Product added successfully!
+
+            **Changes made:**
+            - Created product specification: \`spec/products/{SKU}.json\`
+            - Generated English product page: [/products/${slug}/](https://merhejtimberandtrends.com/products/${slug}/)
+            - Generated Arabic product page: [/ar/products/${slug}/](https://merhejtimberandtrends.com/ar/products/${slug}/)
+            - Updated product catalogue pages
+            - Updated footer links on all pages
+            - Updated sitemap
+
+            **Commit:** ${shortHash}
+
+            The changes are now live at https://merhejtimberandtrends.com
+
+            ---
+            🤖 This update was performed automatically by Claude Code.`;
+
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+            // Close the issue
+            await github.rest.issues.update({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'closed'
+            });
+
+      - name: Comment on issue with failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const comment = `❌ Failed to add product
+
+            The automation encountered an error while processing this request.
+
+            **Next steps:**
+            1. Check the [workflow run logs](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details
+            2. Fix any validation errors
+            3. Re-open this issue to try again, or make the changes manually
+
+            ---
+            🤖 This is an automated response from Claude Code.`;
+
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
