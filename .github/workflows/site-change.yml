@@ -114,6 +114,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -m "Site change: ${ISSUE_TITLE#\[Site\] }" -m "From issue #$ISSUE" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+          # The Claude step leaves git pointing at its own token, revoked when it ends; push with the workflow token.
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push origin HEAD:main
           # Pushes made with the workflow token don't start other workflows, so start the deploy here.
           gh workflow run pages.yml --ref main
