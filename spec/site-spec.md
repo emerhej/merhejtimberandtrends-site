@@ -153,7 +153,7 @@ Every page must have:
     </nav>
     <div>
       <h2>Contact</h2>
-      <p>Contacts will be added soon.</p>
+      <p>Contacts will be added later.</p>
     </div>
     <p class="foot-legal">© 2026 Merhej Timber &amp; Trends s.a.r.l. · merhejtimberandtrends.com</p>
   </div>
@@ -377,7 +377,7 @@ Before every commit, these must pass:
 
 **Status:** Not yet provided by owner
 
-The site currently shows placeholder text: "Contacts will be added soon."
+The site currently shows placeholder text: "Contacts will be added later."
 
 When provided, add:
 - Phone number
