@@ -2,16 +2,23 @@ name: Remove Product (Automated)
 
 on:
   issues:
-    types: [opened, labeled]
+    types: [labeled]
 
 permissions:
   contents: write
   issues: write
+  actions: write
+
+concurrency:
+  group: site-automation
+  cancel-in-progress: false
 
 jobs:
   remove-product:
-    # Only run if the issue has the 'product-remove' label
-    if: contains(github.event.issue.labels.*.name, 'product-remove')
+    # The repo is public: only the owner and collaborators may change the live site.
+    if: >-
+      github.event.label.name == 'product-remove' &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
 
     steps:
@@ -143,6 +150,8 @@ jobs:
 
           Co-Authored-By: Claude <noreply@anthropic.com>"
           git push
+          # Pushes made with the workflow token don't start other workflows, so start the deploy here.
+          GH_TOKEN=${{ github.token }} gh workflow run pages.yml --ref main
 
       - name: Comment on issue with result
         if: success()
@@ -197,7 +206,7 @@ jobs:
             **Next steps:**
             1. Check the [workflow run logs](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details
             2. Fix any validation errors
-            3. Re-open this issue to try again, or make the changes manually
+            3. Remove and re-add the product-remove label to try again, or make the changes manually
 
             ---
             🤖 This is an automated response.`;
