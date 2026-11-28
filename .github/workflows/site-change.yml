@@ -12,10 +12,6 @@ permissions:
   actions: write
   id-token: write
 
-concurrency:
-  group: site-automation
-  cancel-in-progress: false
-
 jobs:
   change-site:
     # The repo is public: only the owner and collaborators may change the live site.
@@ -23,6 +19,10 @@ jobs:
       github.event.label.name == 'site-change' &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
+    # Job-level, so runs skipped by the if above don't take the queue's one waiting slot.
+    concurrency:
+      group: site-automation
+      cancel-in-progress: false
     timeout-minutes: 40
     env:
       GH_TOKEN: ${{ github.token }}

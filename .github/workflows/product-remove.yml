@@ -9,10 +9,6 @@ permissions:
   issues: write
   actions: write
 
-concurrency:
-  group: site-automation
-  cancel-in-progress: false
-
 jobs:
   remove-product:
     # The repo is public: only the owner and collaborators may change the live site.
@@ -20,6 +16,10 @@ jobs:
       github.event.label.name == 'product-remove' &&
       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
     runs-on: ubuntu-latest
+    # Job-level, so runs skipped by the if above don't take the queue's one waiting slot.
+    concurrency:
+      group: site-automation
+      cancel-in-progress: false
 
     steps:
       - name: Check out repository
