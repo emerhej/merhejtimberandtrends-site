@@ -36,6 +36,17 @@ jobs:
         with:
           node-version: '20'
 
+      # Before Claude's step, so Claude can run the phone check and fix what it finds.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up the phone check
+        run: |
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+
       - name: Save the request for Claude
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -67,7 +78,9 @@ jobs:
               doesn't give. No prices, cart or Buy buttons.
             - Only design-system variables and mtt- classes; no hard-coded colours.
             - Links in the request to screenshots can't be opened here; work from the text.
-            - Run `node scripts/check-site.mjs` and fix everything it reports until it passes.
+            - Run `node scripts/check-site.mjs` and then
+              `python3 .claude/skills/site-publish/scripts/mobile_check.py`, exactly as written here, and
+              fix everything they report in the pages or site.css until both pass. Never edit the checks.
             - Don't commit or push. The workflow does that after running the checks again.
 
             If the request is unclear, breaks these rules, or needs information you don't have, change
@@ -79,7 +92,7 @@ jobs:
           claude_args: |
             --max-turns 60
             --permission-mode default
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node scripts/check-site.mjs),Bash(node scripts/build-brand-pack.mjs),Bash(git status:*),Bash(git diff:*),Bash(ls:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(node scripts/check-site.mjs),Bash(python3 .claude/skills/site-publish/scripts/mobile_check.py),Bash(node scripts/build-brand-pack.mjs),Bash(git status:*),Bash(git diff:*),Bash(ls:*)"
 
       - name: See what changed
         id: diff
@@ -92,18 +105,9 @@ jobs:
         if: steps.diff.outputs.changed == 'true'
         run: node scripts/check-site.mjs
 
-      - name: Set up Python
-        if: steps.diff.outputs.changed == 'true'
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
       - name: Check the site on phones
         if: steps.diff.outputs.changed == 'true'
-        run: |
-          pip install --quiet playwright
-          python -m playwright install --with-deps chromium
-          python .claude/skills/site-publish/scripts/mobile_check.py
+        run: python3 .claude/skills/site-publish/scripts/mobile_check.py
 
       - name: Commit, push and deploy
         if: steps.diff.outputs.changed == 'true'
