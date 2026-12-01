@@ -375,12 +375,11 @@ Before every commit, these must pass:
 
 ## Contact Information
 
-**Status:** Not yet provided by owner
+**Status:** Phone number provided; the rest not yet.
 
-The site currently shows placeholder text: "Contacts will be added later."
+Phone: Tel.: +961 71 033141 (`tel:+96171033141`), shown in the "Get in touch" card of the home page's `#contact` section (English and Arabic). Other contact places still show placeholder text.
 
 When provided, add:
-- Phone number
 - WhatsApp number
 - Email address
 - Physical address
