@@ -377,7 +377,7 @@ Before every commit, these must pass:
 
 **Status:** Phone number provided; the rest not yet.
 
-Phone: Tel.: +961 71 033141 (`tel:+96171033141`), shown in the "Get in touch" card of the home page's `#contact` section (English and Arabic). Other contact places still show placeholder text.
+Phone: Tel.: +961 71 033141 (`tel:+96171033141`), shown in the "Get in touch" card of the home page's `#contact` section (English and Arabic). The same card also shows the address: MERHEJ TIMBER & TRENDS SARL, Sejaan Bldg., 2nd Basement Floor, Mar Roukoz, Metn, Mount Lebanon, LEBANON (Arabic page: translated, with the company and building names in Latin). Other contact places still show placeholder text.
 
 When provided, add:
 - WhatsApp number
