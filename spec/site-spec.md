@@ -205,7 +205,7 @@ Products are defined in individual files at `spec/products/{sku}.json` and displ
     "maximumOpening": "170°",
     "holdOpen": "beyond 85°"
   },
-  "photos": [],
+  "photos": ["silver.webp"],
   "diagram": {
     "type": "hydraulic-hinge-top-view",
     "description": {

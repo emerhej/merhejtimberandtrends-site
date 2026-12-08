@@ -55,7 +55,7 @@
       "holdOpen": "التثبيت مفتوحاً"
     }
   },
-  "photos": [],
+  "photos": ["silver.webp"],
   "diagram": {
     "type": "hydraulic-hinge-top-view",
     "description": {
