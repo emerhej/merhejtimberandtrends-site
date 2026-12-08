@@ -56,7 +56,11 @@ Delete both product folders, its cards on both list and home pages, its footer l
 
 ## 5. Photos
 
-Photos live in the row's Photo folder on Drive. Follow the design system's imagery rules (ivory/white seamless, square 1:1, product ~70% of the frame; no supplier photos with foreign text or watermarks). Save web versions to `public/assets/img/products/<slug>/` (WebP or JPEG, about 1200 px square), replace the "Photo coming soon" placeholder on both language pages, and give each image an `alt` in its page's language.
+Photos live in the row's Photo folder on Drive. Follow the design system's imagery rules (ivory/white seamless, square 1:1, product ~70% of the frame; no supplier photos with foreign text or watermarks). Make the web version with `python3 scripts/prepare-photo.py <photo> public/assets/img/products/<slug>/<name>.webp` (needs Pillow): it centres the product on a 1200 px square of its own background. Look at the result before using it. Then, on both language pages, replace the placeholders and give each image an `alt` in its page's language:
+
+- Product page: the `<div class="photo-ph">…</div>` becomes `<img class="product-photo" src="../../assets/img/products/<slug>/<name>.webp" width="1200" height="1200" alt="…">` (one more `../` under `ar/`).
+- Cards on the home and products pages: the `<span class="mtt-card-ph">Photo coming soon</span>` becomes the same `<img>` with the card's relative path and `loading="lazy"`, keeping the badge.
+- Add the file name to `photos` in `spec/products/<SKU>.json`.
 
 ## 6. Finish
 

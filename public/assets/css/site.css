@@ -118,6 +118,8 @@ a:focus-visible, button:focus-visible { outline: none; box-shadow: 0 0 0 2px var
 .product-media { display: flex; flex-direction: column; gap: var(--space-4); }
 .photo-ph { aspect-ratio: 1 / 1; background: var(--surface-sunken); border-radius: var(--radius-md); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); color: var(--ink-muted); text-align: center; padding: var(--space-5); }
 .photo-ph svg { width: 96px; height: auto; }
+/* A real product photo takes the placeholder's place: square, prepared by scripts/prepare-photo.py. */
+.product-photo { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-md); background: var(--surface-sunken); }
 .diagram { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-5); }
 .diagram figcaption { margin-top: var(--space-3); color: var(--ink-muted); }
 .diagram svg { width: 100%; height: auto; display: block; }

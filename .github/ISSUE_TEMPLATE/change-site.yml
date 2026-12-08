@@ -52,6 +52,7 @@ body:
         - "Change the home page headline to 'Quality hardware for Lebanese carpenters'"
         - "Add our phone number and WhatsApp: +961 XX XXX XXX"
         - "Remove the 'New arrival' badge from the Hydraulic Hinge"
+        - "Use the attached photo for the Hydraulic Hinge"
         - "Add a new section about delivery to the home page"
       placeholder: Describe the change here...
     validations:
@@ -71,10 +72,10 @@ body:
   - type: textarea
     id: screenshot
     attributes:
-      label: Screenshot or Sketch (optional)
+      label: Photos or screenshots (optional)
       description: |
-        If it helps explain the change, attach a screenshot or sketch here.
-        Drag and drop images, or paste from clipboard.
+        Attach product photos for the website, or a screenshot or sketch that explains the change.
+        Drag and drop images, or paste from clipboard. Say in "What do you want to change?" where a photo goes.
       placeholder: Drag images here...
 
   - type: checkboxes
