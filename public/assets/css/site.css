@@ -109,6 +109,8 @@ a:focus-visible, button:focus-visible { outline: none; box-shadow: 0 0 0 2px var
 .crumbs a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
 .crumbs li + li::before { content: "/"; margin-inline-end: var(--space-2); color: var(--line-strong); }
 .crumbs a { color: var(--ink-muted); }
+/* A long product name stays on one line so the page title keeps its place on the first screen. */
+.crumbs li[aria-current="page"] { flex: 1 1 0; min-width: 0; display: block; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Product page */
 .product { display: grid; gap: var(--space-7); padding: var(--space-5) 0 var(--space-8); }

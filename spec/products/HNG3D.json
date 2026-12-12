@@ -1,0 +1,78 @@
+{
+  "sku": "HNG3D",
+  "slug": "3d-clip-on-two-way-buffering-small-angle-soft-close-hinge",
+  "category": "Hinges",
+  "showOnWebsite": true,
+  "status": null,
+  "name": {
+    "en": "3D Clip-On Two-Way Buffering Small Angle Soft Close Hinge",
+    "ar": "مفصلة إغلاق ناعم بزاوية صغيرة مع تثبيت ثلاثي الأبعاد ومزدوج الاتجاه"
+  },
+  "description": {
+    "en": "A 3D soft close hinge with quick clip-on fitting and two-way buffering, made for small opening angles. It opens to 95° and fits wood doors 16 to 25 mm thick.",
+    "ar": "مفصلة إغلاق ناعم ثلاثية الأبعاد بتثبيت سريع، مصممة لزوايا الفتح الصغيرة. تفتح حتى 95° وتناسب الأبواب الخشبية بسماكة من 16 إلى 25 mm."
+  },
+  "colors": ["Silver"],
+  "features": {
+    "en": [
+      "3D hinge",
+      "Quick clip-on fitting",
+      "Soft close",
+      "Ideal performance for small opening angles"
+    ],
+    "ar": [
+      "مفصلة ثلاثية الأبعاد",
+      "تثبيت سريع",
+      "إغلاق ناعم",
+      "أداء مثالي لزوايا الفتح الصغيرة"
+    ]
+  },
+  "specifications": {
+    "colors": "Silver",
+    "installation": "Clip-on",
+    "material": "Cold-rolled steel",
+    "finish": "Nickel plated",
+    "weight": "110 g",
+    "doorPanel": "Wood panel",
+    "openingAngle": "95°",
+    "doorThickness": "16 to 25 mm",
+    "holeDistance": "48 mm",
+    "hingeCup": "35 mm",
+    "depthAdjustment": "± 2",
+    "baseAdjustment": "± 2",
+    "types": "Full overlay, half overlay, inset"
+  },
+  "specLabels": {
+    "en": {
+      "colors": "Colours",
+      "installation": "Installation",
+      "material": "Material",
+      "finish": "Finish",
+      "weight": "Weight",
+      "doorPanel": "Door panel",
+      "openingAngle": "Opening angle",
+      "doorThickness": "Door thickness",
+      "holeDistance": "Hole distance",
+      "hingeCup": "Hinge cup",
+      "depthAdjustment": "Depth adjustment",
+      "baseAdjustment": "Base up and down adjustment",
+      "types": "Types"
+    },
+    "ar": {
+      "colors": "الألوان",
+      "installation": "طريقة التركيب",
+      "material": "المادة",
+      "finish": "الطلاء",
+      "weight": "الوزن",
+      "doorPanel": "نوع الباب",
+      "openingAngle": "زاوية الفتح",
+      "doorThickness": "سماكة الباب",
+      "holeDistance": "المسافة بين الثقوب",
+      "hingeCup": "كأس المفصلة",
+      "depthAdjustment": "ضبط العمق",
+      "baseAdjustment": "ضبط القاعدة للأعلى والأسفل",
+      "types": "الأنواع"
+    }
+  },
+  "photos": ["silver.webp"]
+}
