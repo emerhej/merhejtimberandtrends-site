@@ -8,7 +8,7 @@ body:
       value: |
         Use this form to remove a product from merhejtimberandtrends.com.
 
-        The product pages will be removed in both English and Arabic, and the product will be removed from the catalogue listing.
+        Claude will remove the product (or mark it out of stock) in both English and Arabic: its pages, its cards on the products and home pages, the footer links and the sitemap. The website updates a few minutes after you submit.
 
   - type: input
     id: product-identifier
@@ -29,8 +29,8 @@ body:
       label: Type of Removal
       description: How should this product be removed?
       options:
-        - Completely remove from website (delete pages)
-        - Hide from website but keep the pages (mark as not shown)
+        - Delete it from the website
+        - Take it off the website for now (keep its details)
         - Mark as out of stock
       default: 0
     validations:
