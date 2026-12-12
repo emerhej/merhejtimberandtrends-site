@@ -109,6 +109,12 @@ jobs:
               `python3 .claude/skills/site-publish/scripts/mobile_check.py`, exactly as written here, and
               fix everything they report in the pages or site.css until both pass. Never edit the checks.
             - Don't commit or push. The workflow does that after running the checks again.
+            - Always make the full change: whether it is published or only tried out is decided by
+              this workflow, not by the request.
+            - Work with the Read, Grep, Glob, Edit and Write tools. Bash runs only the commands named
+              in these instructions, each on its own from the repository folder (no cd, pipes, ; or
+              &&); anything else is refused. Delete files and folders with `git rm -r -q <path>`.
+              Don't leave helper scripts or other files outside public/ and spec/.
 
             Finish by writing .site-reply.md for the owner, who is not technical: two to five short,
             plain sentences saying which product you removed or marked and from which pages, or why you
@@ -122,6 +128,9 @@ jobs:
         id: diff
         run: |
           rm -f .site-request.md
+          # Only public/ and spec/ are published; drop anything else Claude left behind.
+          git checkout -- . ':(exclude)public' ':(exclude)spec'
+          git clean -fdq -- . ':(exclude)public' ':(exclude)spec'
           if [ -n "$(git status --porcelain)" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; else echo "changed=false" >> "$GITHUB_OUTPUT"; fi
           git status --short
 
