@@ -74,6 +74,7 @@ jobs:
         run: node .github/workflows/scripts/fetch-attachments.mjs .site-attachments
 
       - name: Claude adds the product
+        id: claude
         uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -169,7 +170,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: change
-          path: change.patch
+          path: |
+            change.patch
+            .site-reply.md
+            ${{ steps.claude.outputs.execution_file }}
           if-no-files-found: ignore
 
       - name: Commit, push and deploy
