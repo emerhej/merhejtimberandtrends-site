@@ -1,0 +1,56 @@
+{
+  "sku": "DS",
+  "slug": "drawer-slide",
+  "category": "Drawer Slides",
+  "showOnWebsite": true,
+  "status": null,
+  "name": {
+    "en": "Drawer Slide",
+    "ar": "سكة درج تيليسكوبيك"
+  },
+  "description": {
+    "en": "A zinc plated iron drawer slide, 550 mm long and 45 mm wide, weighing 60 g.",
+    "ar": "سكة درج من الحديد المطلي بالزنك، طولها 550 mm وعرضها 45 mm ووزنها 60 g."
+  },
+  "colors": ["Silver"],
+  "features": {
+    "en": [
+      "Iron construction",
+      "Zinc plated finish"
+    ],
+    "ar": [
+      "مصنوعة من الحديد",
+      "مطلية بالزنك"
+    ]
+  },
+  "specifications": {
+    "colors": "Silver",
+    "material": "Iron",
+    "width": "45 mm",
+    "thickness": "1.0 × 1.0 × 1.2 mm",
+    "length": "550 mm",
+    "weight": "60 g",
+    "finish": "Zinc plated"
+  },
+  "specLabels": {
+    "en": {
+      "colors": "Colours",
+      "material": "Material",
+      "width": "Width",
+      "thickness": "Thickness",
+      "length": "Length",
+      "weight": "Weight",
+      "finish": "Finish"
+    },
+    "ar": {
+      "colors": "الألوان",
+      "material": "المادة",
+      "width": "العرض",
+      "thickness": "السماكة",
+      "length": "الطول",
+      "weight": "الوزن",
+      "finish": "التشطيب"
+    }
+  },
+  "photos": []
+}
