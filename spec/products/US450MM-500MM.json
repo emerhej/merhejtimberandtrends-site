@@ -1,0 +1,63 @@
+{
+  "sku": "US450MM-500MM",
+  "slug": "undermount-slide-3-fold-soft-closing-3d-adjustment-part",
+  "category": "Drawer Slides",
+  "showOnWebsite": true,
+  "status": null,
+  "name": {
+    "en": "Undermount Slide - 3 fold soft closing - 3D adjustment part",
+    "ar": "سكة درج مخفيةباغلاق ناعم وفتح كامل"
+  },
+  "description": {
+    "en": "A soft closing, full extension undermount drawer slide with quiet operation and tool-less height adjustment. It carries 25 kg and comes in lengths from 250 to 600 mm.",
+    "ar": "سكة درج مخفية بإغلاق ناعم وفتح كامل وتشغيل هادئ، مع تعديل ارتفاع الدرج دون أدوات. تتحمل 25 kg وتتوفر بأطوال من 250 إلى 600 mm."
+  },
+  "colors": ["Silver"],
+  "features": {
+    "en": [
+      "Soft closing",
+      "Full extension",
+      "Quiet operation",
+      "Tool-less height adjustment (0 – 3 mm)"
+    ],
+    "ar": [
+      "إغلاق ناعم",
+      "فتح كامل",
+      "تشغيل هادئ",
+      "تعديل ارتفاع الدرج دون الحاجة إلى أدوات (0 – 3 mm)"
+    ]
+  },
+  "specifications": {
+    "colors": "Silver",
+    "materialThickness": "1.4 × 1.2 × 1.0 mm",
+    "drawerLength": "250 – 600 mm",
+    "loadCapacity": "25 kg",
+    "lifeCycles": "50,000 cycles",
+    "maxDrawerThickness": "16 mm / 19 mm, with locking brackets",
+    "heightAdjustment": "0 – 3 mm",
+    "package": "10 sets / carton"
+  },
+  "specLabels": {
+    "en": {
+      "colors": "Colours",
+      "materialThickness": "Material thickness",
+      "drawerLength": "Available drawer length",
+      "loadCapacity": "Load capacity",
+      "lifeCycles": "Life time",
+      "maxDrawerThickness": "Max drawer thickness",
+      "heightAdjustment": "Tool-less height adjustment",
+      "package": "Package"
+    },
+    "ar": {
+      "colors": "الألوان",
+      "materialThickness": "سماكة المادة",
+      "drawerLength": "الأطوال المتوفرة للدرج",
+      "loadCapacity": "الحمولة",
+      "lifeCycles": "العمر التشغيلي",
+      "maxDrawerThickness": "أقصى سماكة للدرج",
+      "heightAdjustment": "تعديل الارتفاع دون أدوات",
+      "package": "العبوة"
+    }
+  },
+  "photos": ["silver.webp"]
+}
