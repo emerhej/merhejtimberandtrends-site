@@ -164,7 +164,7 @@ jobs:
             ${{ steps.claude.outputs.execution_file }}
           if-no-files-found: ignore
 
-      - name: Commit, push and deploy
+      - name: Commit and push
         if: steps.diff.outputs.changed == 'true' && env.DRY_RUN != 'true'
         run: |
           TITLE=$(gh issue view "$ISSUE" --json title --jq .title)
@@ -177,16 +177,22 @@ jobs:
           git config --local --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push origin HEAD:main
-          # Pushes made with the workflow token don't start other workflows, so start the deploy here.
-          gh workflow run pages.yml --ref main
+
+      # Waits for the website to update, so the reply can say it's live (or that it isn't).
+      - name: Publish the website and wait for it
+        id: deploy
+        if: steps.diff.outputs.changed == 'true' && env.DRY_RUN != 'true'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: bash .github/workflows/scripts/deploy-and-wait.sh
 
       - name: Tell the owner it's done
-        if: success() && steps.diff.outputs.changed == 'true' && env.DRY_RUN != 'true'
+        if: success() && steps.diff.outputs.changed == 'true' && steps.deploy.outcome == 'success' && env.DRY_RUN != 'true'
         run: |
           {
             cat .site-reply.md 2>/dev/null || echo "The product is removed."
             echo
-            echo "The website will show the change in a couple of minutes."
+            echo "The website shows the change now."
           } > reply.txt
           gh issue comment "$ISSUE" --body-file reply.txt
           gh issue close "$ISSUE"
@@ -212,3 +218,18 @@ jobs:
             echo "Details for Elie: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } > reply.txt
           gh issue comment "$ISSUE" --body-file reply.txt
+
+      # Last, so the "it failed" step above doesn't also run. Leaves the issue open.
+      - name: Tell the owner the change isn't live yet
+        if: steps.deploy.outcome == 'failure'
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.url }}
+        run: |
+          {
+            if [ -f .site-reply.md ]; then cat .site-reply.md; echo; fi
+            echo "The change is saved, but the website didn't update: publishing it failed, so the website still shows the old version. Running the deploy again publishes it."
+            echo
+            echo "Details for Elie: ${DEPLOY_URL:-$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID}"
+          } > reply.txt
+          gh issue comment "$ISSUE" --body-file reply.txt
+          exit 1
