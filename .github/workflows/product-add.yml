@@ -118,7 +118,8 @@ jobs:
             - Only design-system variables and mtt- classes; no hard-coded colours.
             - Put an attached photo on the site only when it follows the imagery rules in
               design-system/brand-book.md (product on white or ivory, no foreign text, watermarks or
-              busy background); otherwise keep the placeholder and say why in your reply. Prepare it
+              busy background; several views of the same product in one picture are fine); otherwise
+              keep the placeholder and say why in your reply. Prepare it
               with `python3 scripts/prepare-photo.py .site-attachments/<file> public/assets/img/products/<slug>/<name>.webp`,
               look at the result, then follow "Photos" in .claude/skills/site-product/SKILL.md.
             - This job can't open links or reach Google Drive. If you need something that isn't in the

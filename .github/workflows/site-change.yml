@@ -84,7 +84,8 @@ jobs:
             - Images attached to the request are already downloaded to .site-attachments/, listed in
               .site-attachments/list.md. Look at each one with Read. Put one on the site only when the
               request asks for that and it follows the imagery rules in design-system/brand-book.md
-              (product on white or ivory, no foreign text, watermarks or busy background); otherwise
+              (product on white or ivory, no foreign text, watermarks or busy background; several views
+              of the same product in one picture are fine); otherwise
               say why in your reply. Prepare it with
               `python3 scripts/prepare-photo.py .site-attachments/<file> public/assets/img/products/<slug>/<name>.webp`,
               look at the result, then follow "Photos" in .claude/skills/site-product/SKILL.md and add
